@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>RFC Order Management System</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-circle">RFC</span>
+            <div class="logo-text"> 
+                <h1>Order MS</h1>
+                <p>Rodney Fried Chicken</p>
+            </div>
+        </div>
+
+        <nav class="nav">
+            <p class="nav-section-title">Cashier</p>
+            <a href="#dashboard" class="nav-link active">Dashboard</a>
+            <a href="#create-order" class="nav-link">Create Order</a>
+            <a href="#orders" class="nav-link">Orders</a>
+
+            <p class="nav-section-title">Manager</p>
+            <a href="#menu" class="nav-link">Menu Management</a>
+            <a href="#reports" class="nav-link">Reports</a>
+            <a href="#users" class="nav-link">Users</a>
+            <a href="#settings" class="nav-link">Settings</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="lang-toggle">
+                <span class="pill pill-light">EN</span>
+                <span class="pill">AR</span>
+            </div>
+            <p class="build-info">v1.0 • SRS Mockup</p>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2>RFC Order Management System</h2>
+                <p class="subtitle">Fast, accurate order processing for Rodney Fried Chicken</p>
+            </div>
+            <div class="topbar-right">
+                <div class="status-dot status-online"></div>
+                <span class="status-text">Working Hours • 99% uptime</span>
+                <div class="user-badge">
+                    <div class="avatar">EM</div>
+                    <div>
+                        <p class="user-name">Elie Mura</p>
+                        <p class="user-role">Assistant Manager</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+
+            <section id="login" class="panel login-panel">
+                <div class="login-card">
+                    <div class="login-left">
+                        <h3>Login</h3>
+                        <p class="login-subtitle">Authenticate as cashier or manager to continue.</p>
+
+                        <form class="form">
+                            <label class="form-label">Username</label>
+                            <input type="text" placeholder="e.g. cashier01" class="input" />
+
+                            <label class="form-label">Password</label>
+                            <input type="password" placeholder="••••••••" class="input" />
+
+                            <label class="form-label">Role</label>
+                            <div class="select-wrapper">
+                                <select class="input">
+                                    <option>Cashier</option>
+                                    <option>Manager</option>
+                                </select>
+                            </div>
+
+                            <button type="button" class="btn btn-primary full-width">Sign In</button>
+                        </form>
+
+                        <p class="hint-text">
+                            Access controlled by role. Deleting orders is restricted to managers only.
+                        </p>
+                    </div>
+                    <div class="login-right">
+                        <h4>RFC OMS Highlights</h4>
+                        <ul class="feature-list">
+                            <li>✔ Full CRUD on orders</li>
+                            <li>✔ Menu and receipt management</li>
+                            <li>✔ Order status tracking (Pending, Preparing, Ready)</li>
+                            <li>✔ Daily and monthly sales reports</li>
+                            <li>✔ Audit logs for all critical actions</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="dashboard" class="panel">
+                <h3>Dashboard</h3>
+                <p class="panel-subtitle">
+                    Quick overview of today’s performance and current activity.
+                </p>
+
+                <div class="grid grid-3">
+                    <div class="card">
+                        <p class="card-label">Orders Today</p>
+                        <p class="card-value">248</p>
+                        <p class="card-meta">+12% vs yesterday</p>
+                    </div>
+                    <div class="card">
+                        <p class="card-label">Total Revenue</p>
+                        <p class="card-value">$3,420</p>
+                        <p class="card-meta">Including VAT 16%</p>
+                    </div>
+                    <div class="card">
+                        <p class="card-label">Pending Orders</p>
+                        <p class="card-value">7</p>
+                        <p class="card-meta">Kitchen load: normal</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <p class="card-label">Order Status Overview</p>
+                        <div class="status-row">
+                            <span class="badge badge-pending">Pending</span>
+                            <span class="badge-count">5</span>
+                        </div>
+                        <div class="status-row">
+                            <span class="badge badge-preparing">Preparing</span>
+                            <span class="badge-count">9</span>
+                        </div>
+                        <div class="status-row">
+                            <span class="badge badge-ready">Ready</span>
+                            <span class="badge-count">4</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <p class="card-label">Best Selling Items</p>
+                        <ul class="simple-list">
+                            <li>🔥 Family Bucket Combo</li>
+                            <li>Classic Fried Chicken (3 pcs)</li>
+                            <li>Spicy Wings (6 pcs)</li>
+                            <li>Fries + Drink Combo</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="create-order" class="panel">
+                <h3>Create Order</h3>
+                <p class="panel-subtitle">
+                    Cashier can create and edit orders before printing the final receipt.
+                </p>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <div class="card-header">
+                            <p class="card-label">Menu</p>
+                            <input class="input input-sm" type="text" placeholder="Search menu..." />
+                        </div>
+
+                        <div class="chips-row">
+                            <span class="chip chip-active">All</span>
+                            <span class="chip">Meals</span>
+                            <span class="chip">Sandwiches</span>
+                            <span class="chip">Sides</span>
+                            <span class="chip">Drinks</span>
+                        </div>
+
+                        <div class="menu-grid">
+                            <div class="menu-item-card">
+                                <p class="menu-item-name">Family Bucket Combo</p>
+                                <p class="menu-item-meta">8 pcs • 4 sides • 2 drinks</p>
+                                <p class="menu-item-price">$24.99</p>
+                                <button class="btn btn-outline btn-xs">Add</button>
+                            </div>
+                            <div class="menu-item-card">
+                                <p class="menu-item-name">Spicy Wings (6 pcs)</p>
+                                <p class="menu-item-meta">Hot & crispy</p>
+                                <p class="menu-item-price">$7.50</p>
+                                <button class="btn btn-outline btn-xs">Add</button>
+                            </div>
+                            <div class="menu-item-card">
+                                <p class="menu-item-name">Fries</p>
+                                <p class="menu-item-meta">Medium size</p>
+                                <p class="menu-item-price">$2.50</p>
+                                <button class="btn btn-outline btn-xs">Add</button>
+                            </div>
+                            <div class="menu-item-card menu-item-disabled">
+                                <p class="menu-item-name">Ice Cream Cup</p>
+                                <p class="menu-item-meta">Temporarily unavailable</p>
+                                <p class="menu-item-price">$3.00</p>
+                                <span class="badge badge-disabled">Disabled</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <p class="card-label">Current Order</p>
+                            <p class="card-meta">Order ID: #1248 • Status: <span class="badge badge-pending">Pending</span></p>
+                        </div>
+
+                        <table class="table">
+                            <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Qty</th>
+                                <th>Price</th>
+                                <th>Total</th>
+                                <th></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td>Family Bucket Combo</td>
+                                <td>1</td>
+                                <td>$24.99</td>
+                                <td>$24.99</td>
+                                <td class="table-actions">✏️ ❌</td>
+                            </tr>
+                            <tr>
+                                <td>Fries</td>
+                                <td>2</td>
+                                <td>$2.50</td>
+                                <td>$5.00</td>
+                                <td class="table-actions">✏️ ❌</td>
+                            </tr>
+                            </tbody>
+                        </table>
+
+                        <div class="order-summary">
+                            <div>
+                                <p>Subtotal</p>
+                                <p>VAT (16%)</p>
+                                <p>Discount (Coupon)</p>
+                                <p class="order-total-label">Total</p>
+                            </div>
+                            <div class="order-summary-values">
+                                <p>$29.99</p>
+                                <p>$4.80</p>
+                                <p>-$2.00</p>
+                                <p class="order-total-value">$32.79</p>
+                            </div>
+                        </div>
+
+                        <div class="order-actions">
+                            <button class="btn btn-outline">Cancel</button>
+                            <button class="btn btn-secondary">Save as Draft</button>
+                            <button class="btn btn-primary">Print Receipt</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="orders" class="panel">
+                <h3>Orders</h3>
+                <p class="panel-subtitle">
+                    View and manage existing orders. Only managers may delete orders.
+                </p>
+
+                <div class="card">
+                    <div class="card-header">
+                        <div class="filters-row">
+                            <select class="input input-sm">
+                                <option>Today</option>
+                                <option>Yesterday</option>
+                                <option>This Week</option>
+                            </select>
+                            <select class="input input-sm">
+                                <option>All Statuses</option>
+                                <option>Pending</option>
+                                <option>Preparing</option>
+                                <option>Ready</option>
+                            </select>
+                            <input class="input input-sm" placeholder="Search by Order ID..." />
+                        </div>
+                    </div>
+
+                    <table class="table">
+                        <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Time</th>
+                            <th>Cashier</th>
+                            <th>Status</th>
+                            <th>Total</th>
+                            <th></th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>#1248</td>
+                            <td>12:41</td>
+                            <td>cashier01</td>
+                            <td><span class="badge badge-pending">Pending</span></td>
+                            <td>$32.79</td>
+                            <td class="table-actions">👁️</td>
+                        </tr>
+                        <tr>
+                            <td>#1247</td>
+                            <td>12:30</td>
+                            <td>cashier02</td>
+                            <td><span class="badge badge-preparing">Preparing</span></td>
+                            <td>$18.25</td>
+                            <td class="table-actions">👁️</td>
+                        </tr>
+                        <tr>
+                            <td>#1246</td>
+                            <td>12:10</td>
+                            <td>cashier01</td>
+                            <td><span class="badge badge-ready">Ready</span></td>
+                            <td>$9.50</td>
+                            <td class="table-actions">👁️</td>
+                        </tr>
+                        </tbody>
+                    </table>
+
+                    <p class="hint-text">
+                        Note: Delete action is available only for Manager role and will be logged in <strong>AuditLog</strong>.
+                    </p>
+                </div>
+            </section>
+
+            <section id="menu" class="panel">
+                <h3>Menu Management</h3>
+                <p class="panel-subtitle">
+                    Manager can add, edit, or disable menu items. Changes are tracked for audit.
+                </p>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <p class="card-label">Edit Menu Item</p>
+                        <form class="form">
+                            <label class="form-label">Item Name</label>
+                            <input class="input" value="Family Bucket Combo" />
+
+                            <label class="form-label">Category</label>
+                            <select class="input">
+                                <option>Meals</option>
+                                <option>Sandwiches</option>
+                                <option>Sides</option>
+                                <option>Drinks</option>
+                            </select>
+
+                            <label class="form-label">Price</label>
+                            <input class="input" value="24.99" />
+
+                            <label class="form-label">Availability</label>
+                            <div class="toggle-row">
+                                <span class="toggle-label">Available</span>
+                                <div class="toggle on">
+                                    <div class="toggle-circle"></div>
+                                </div>
+                            </div>
+
+                            <button type="button" class="btn btn-primary">Save Changes</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <p class="card-label">Menu Items</p>
+                        <table class="table">
+                            <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Availability</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td>Family Bucket Combo</td>
+                                <td>Meals</td>
+                                <td>$24.99</td>
+                                <td><span class="badge badge-ready">Available</span></td>
+                            </tr>
+                            <tr>
+                                <td>Spicy Wings (6 pcs)</td>
+                                <td>Meals</td>
+                                <td>$7.50</td>
+                                <td><span class="badge badge-ready">Available</span></td>
+                            </tr>
+                            <tr>
+                                <td>Ice Cream Cup</td>
+                                <td>Sides</td>
+                                <td>$3.00</td>
+                                <td><span class="badge badge-disabled">Disabled</span></td>
+                            </tr>
+                            </tbody>
+                        </table>
+
+                        <p class="hint-text">
+                            Menu editing is restricted to Manager to prevent accidental changes by cashiers.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="reports" class="panel">
+                <h3>Reports</h3>
+                <p class="panel-subtitle">
+                    Generate daily and monthly sales reports. Export to PDF as specified in FR11.
+                </p>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <p class="card-label">Report Filters</p>
+                        <form class="form">
+                            <label class="form-label">Date Range</label>
+                            <div class="grid grid-2 tight">
+                                <input type="date" class="input" />
+                                <input type="date" class="input" />
+                            </div>
+
+                            <label class="form-label">Report Type</label>
+                            <select class="input">
+                                <option>Daily Sales</option>
+                                <option>Monthly Sales</option>
+                                <option>Top Selling Items</option>
+                            </select>
+
+                            <label class="form-label">Format</label>
+                            <select class="input">
+                                <option>PDF</option>
+                                <option>CSV</option>
+                            </select>
+
+                            <button type="button" class="btn btn-primary">Generate Report</button>
+                        </form>
+                    </div>
+
+                    <div class="card">
+                        <p class="card-label">Preview (Mock)</p>
+                        <div class="report-preview">
+                            <p class="report-title">Daily Sales Report - 2025-11-27</p>
+                            <p>Total Orders: 248</p>
+                            <p>Total Revenue: $3,420</p>
+                            <p>Average Order Value: $13.79</p>
+                            <hr />
+                            <p class="report-section-title">Top 3 Items</p>
+                            <ol>
+                                <li>Family Bucket Combo</li>
+                                <li>Spicy Wings (6 pcs)</li>
+                                <li>Fries + Drink Combo</li>
+                            </ol>
+                            <p class="report-footer">Generated by RFC OMS • Export: PDF</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="users" class="panel">
+                <h3>Users</h3>
+                <p class="panel-subtitle">
+                    Manage system users and roles (Cashier / Manager).
+                </p>
+                <div class="card">
+                    <table class="table">
+                        <thead>
+                        <tr>
+                            <th>Username</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                            <td>cashier01</td>
+                            <td>Cashier</td>
+                            <td><span class="badge badge-ready">Active</span></td>
+                        </tr>
+                        <tr>
+                            <td>manager01</td>
+                            <td>Manager</td>
+                            <td><span class="badge badge-ready">Active</span></td>
+                        </tr>
+                        <tr>
+                            <td>cashier-temp</td>
+                            <td>Cashier</td>
+                            <td><span class="badge badge-disabled">Disabled</span></td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="settings" class="panel">
+                <h3>Settings</h3>
+                <p class="panel-subtitle">
+                    Non-functional aspects: configuration, bilingual UI, environment.
+                </p>
+                <div class="card">
+                    <div class="grid grid-2">
+                        <div>
+                            <p class="card-label">General</p>
+                            <label class="form-label">VAT (%)</label>
+                            <input class="input" value="16" />
+
+                            <label class="form-label">Default Language</label>
+                            <select class="input">
+                                <option>English</option>
+                                <option>Arabic</option>
+                            </select>
+                        </div>
+                        
+                    </div>
+                </div>
+            </section>
+
+            
+        </div>
+
+    </main>
+</div>
+</body>
+</html>
